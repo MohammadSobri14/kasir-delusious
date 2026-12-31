@@ -7,8 +7,9 @@ Status per **2026-12-31**. Paket dokumentasi (`PRD.md`, `ARCHITECTURE.md`, `RULE
 | Item | Delivered |
 | :--- | :--- |
 | **POS-00** | Paket handoff & spesifikasi lengkap di `docs/` (`PRD.md`, `ARCHITECTURE.md`, `RULES.md`, `AGENTS.md`, `DESIGN.md`, `DEVELOPMENT_ROADMAP.md`) dan skema migrasi SQL Supabase (`docs/migrations/0001_init.sql`) |
+| **POS-01** | Fondasi monorepo (`apps/web`, `apps/api`), migrasi `0001_init.sql` & `0002_auth_user_trigger.sql`, middleware JWT (`HS256` + `ES256` JWKS) + RBAC (`owner`, `cashier`), `GET /api/v1/health` & `GET /api/v1/me`, halaman `/login`, `src/proxy.ts`, API client + mapper error, serta App Shell responsif mobile bottom nav & desktop sidebar |
 
-Sebanyak **13** operasi REST API `/api/v1` dan **6** rute utama Next.js siap dibangun dalam 11 item berurutan di bawah ini.
+Sebanyak **13** operasi REST API `/api/v1` dan **6** rute utama Next.js dibangun dalam item berurutan di bawah ini.
 
 ## Remaining, in order
 
@@ -16,7 +17,6 @@ Setiap item adalah satu issue, satu branch, dan satu pull request (pecah jika te
 
 | Item | Scope | Operations | Depends on |
 | :--- | :--- | :--- | :--- |
-| **POS-01** Fondasi repo, DB & Auth | Setup monorepo (`apps/web`, `apps/api`), jalankan `0001_init.sql` di Supabase, middleware verifikasi JWT + RBAC (`owner`, `cashier`), login page, app shell mobile bottom nav & desktop sidebar | Supabase Auth (`signIn`, `signOut`, `getSession`), `GET /api/v1/health` | POS-00 |
 | **POS-02** Katalog produk 3 mode | Halaman `/products` (Owner): daftar produk, filter kategori (`Makanan & Minuman`, `Es Krim AICE`, `Mainan`), tambah/edit/arsipkan produk tipe `fnb_recipe`, `reseller_sku`, dan `dynamic_bucket`, indikator stok menipis | `GET /api/v1/products`, `POST /api/v1/products`, `PATCH /api/v1/products/:id` | POS-01 |
 | **POS-03** Belanja modal & WAC | Halaman `/purchases` (Owner): form belanja kulakan dengan pilihan sumber dana (`cash_drawer`, `personal_capital`, `bank`), konversi karton AICE ke pcs, input borongan tier mainan, kalkulasi otomatis Weighted Average Cost (WAC), unggah foto nota ke bucket privat `receipts` | `POST /api/v1/purchases`, Supabase Storage upload + signed URL | POS-02 |
 | **POS-04** Kasir cepat (POS) & Mainan Custom | Halaman `/pos` mobile-first: grid 2 kolom, tab kategori, pencarian instan, Zustand cart store, sticky bottom cart bar, payment drawer (`Tunai` + nominal cepat + kembalian, `QRIS`, `Transfer`), modal `+ Mainan Custom` (`ad_hoc`), transaksi ACID + snapshot HPP + `X-Idempotency-Key` | `GET /api/v1/products`, `POST /api/v1/sales` | POS-02 |

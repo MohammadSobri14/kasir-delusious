@@ -33,6 +33,7 @@ yarn-error.log*
 
 # Tooling / Runtime / Logs
 .github/modernize/.runtime/
+graphify-out/
 *.log
 
 # OS & Editors
