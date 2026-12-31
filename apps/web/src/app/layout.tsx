@@ -22,8 +22,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0D9488",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F3F6FA" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B1120" },
+  ],
 };
+
+// Inline script anti-flicker sebelum first paint (rendering-hydration-no-flicker)
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('delusious-theme');var d=s==='dark'||(!s&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -31,8 +37,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${plusJakartaSans.variable} h-full`}>
-      <body className="min-h-full bg-background text-foreground flex flex-col">
+    <html
+      lang="id"
+      suppressHydrationWarning
+      className={`${plusJakartaSans.variable} h-full`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-full bg-warung-canvas text-foreground flex flex-col">
         <Providers>{children}</Providers>
       </body>
     </html>

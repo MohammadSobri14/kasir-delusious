@@ -1,6 +1,7 @@
 import * as React from "react";
 import type { Metadata } from "next";
 import { LoginForm } from "@/components/auth/login-form";
+import { ThemeSwitch } from "@/components/theme/theme-switch";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = {
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 
 function LoginCardFallback() {
   return (
-    <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-6 space-y-4">
+    <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-6 space-y-4 card-elevated">
       <div className="flex flex-col items-center gap-2">
         <Skeleton className="size-12 rounded-xl" />
         <Skeleton className="h-6 w-36" />
@@ -24,7 +25,11 @@ function LoginCardFallback() {
 
 export default function LoginPage() {
   return (
-    <main className="flex min-h-dvh flex-1 flex-col items-center justify-center bg-background px-4 py-8">
+    <main className="relative flex min-h-dvh flex-1 flex-col items-center justify-center bg-warung-canvas px-4 py-10">
+      <div className="fixed top-4 right-4 z-20 rounded-full border border-border/80 bg-card/85 px-3 py-0.5 shadow-sm backdrop-blur-md">
+        <ThemeSwitch size="sm" showLabel />
+      </div>
+
       <React.Suspense fallback={<LoginCardFallback />}>
         <LoginForm />
       </React.Suspense>

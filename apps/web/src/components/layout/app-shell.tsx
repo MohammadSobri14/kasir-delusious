@@ -17,9 +17,17 @@ import {
   Wallet,
 } from "lucide-react";
 import { useAuthUser } from "@/hooks/use-auth-user";
+import { ThemeSwitch } from "@/components/theme/theme-switch";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { UserRole } from "@/types/api";
+
+interface NavAccent {
+  activeRow: string;
+  activeIcon: string;
+  idleIcon: string;
+  mobileActive: string;
+}
 
 interface NavItem {
   href: string;
@@ -28,6 +36,7 @@ interface NavItem {
   icon: React.ComponentType<{ className?: string }>;
   roles: UserRole[];
   showInMobileNav?: boolean;
+  accent: NavAccent;
 }
 
 const NAV_ITEMS: NavItem[] = [
@@ -38,6 +47,15 @@ const NAV_ITEMS: NavItem[] = [
     icon: ShoppingBag,
     roles: ["owner", "cashier"],
     showInMobileNav: true,
+    accent: {
+      activeRow:
+        "bg-teal-50 text-teal-800 ring-1 ring-teal-200/80 dark:bg-teal-500/15 dark:text-teal-200 dark:ring-teal-500/30",
+      activeIcon: "bg-teal-600 text-white dark:bg-teal-500 dark:text-slate-950",
+      idleIcon:
+        "bg-teal-50/90 text-teal-600 dark:bg-teal-500/10 dark:text-teal-400",
+      mobileActive:
+        "text-teal-700 bg-teal-50/90 dark:text-teal-300 dark:bg-teal-500/15",
+    },
   },
   {
     href: "/expenses",
@@ -46,6 +64,16 @@ const NAV_ITEMS: NavItem[] = [
     icon: PlusCircle,
     roles: ["owner", "cashier"],
     showInMobileNav: true,
+    accent: {
+      activeRow:
+        "bg-amber-50 text-amber-900 ring-1 ring-amber-200/80 dark:bg-amber-500/15 dark:text-amber-200 dark:ring-amber-500/30",
+      activeIcon:
+        "bg-amber-500 text-white dark:bg-amber-400 dark:text-slate-950",
+      idleIcon:
+        "bg-amber-50/90 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400",
+      mobileActive:
+        "text-amber-700 bg-amber-50/90 dark:text-amber-300 dark:bg-amber-500/15",
+    },
   },
   {
     href: "/purchases",
@@ -54,6 +82,14 @@ const NAV_ITEMS: NavItem[] = [
     icon: ShoppingCart,
     roles: ["owner"],
     showInMobileNav: false,
+    accent: {
+      activeRow:
+        "bg-sky-50 text-sky-900 ring-1 ring-sky-200/80 dark:bg-sky-500/15 dark:text-sky-200 dark:ring-sky-500/30",
+      activeIcon: "bg-sky-600 text-white dark:bg-sky-400 dark:text-slate-950",
+      idleIcon: "bg-sky-50/90 text-sky-600 dark:bg-sky-500/10 dark:text-sky-400",
+      mobileActive:
+        "text-sky-700 bg-sky-50/90 dark:text-sky-300 dark:bg-sky-500/15",
+    },
   },
   {
     href: "/products",
@@ -62,6 +98,16 @@ const NAV_ITEMS: NavItem[] = [
     icon: Package,
     roles: ["owner"],
     showInMobileNav: true,
+    accent: {
+      activeRow:
+        "bg-violet-50 text-violet-900 ring-1 ring-violet-200/80 dark:bg-violet-500/15 dark:text-violet-200 dark:ring-violet-500/30",
+      activeIcon:
+        "bg-violet-600 text-white dark:bg-violet-400 dark:text-slate-950",
+      idleIcon:
+        "bg-violet-50/90 text-violet-600 dark:bg-violet-500/10 dark:text-violet-400",
+      mobileActive:
+        "text-violet-700 bg-violet-50/90 dark:text-violet-300 dark:bg-violet-500/15",
+    },
   },
   {
     href: "/reports",
@@ -70,6 +116,16 @@ const NAV_ITEMS: NavItem[] = [
     icon: BarChart3,
     roles: ["owner"],
     showInMobileNav: true,
+    accent: {
+      activeRow:
+        "bg-emerald-50 text-emerald-900 ring-1 ring-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-200 dark:ring-emerald-500/30",
+      activeIcon:
+        "bg-emerald-600 text-white dark:bg-emerald-400 dark:text-slate-950",
+      idleIcon:
+        "bg-emerald-50/90 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400",
+      mobileActive:
+        "text-emerald-700 bg-emerald-50/90 dark:text-emerald-300 dark:bg-emerald-500/15",
+    },
   },
   {
     href: "/closing",
@@ -78,6 +134,16 @@ const NAV_ITEMS: NavItem[] = [
     icon: Wallet,
     roles: ["owner", "cashier"],
     showInMobileNav: true,
+    accent: {
+      activeRow:
+        "bg-indigo-50 text-indigo-900 ring-1 ring-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-200 dark:ring-indigo-500/30",
+      activeIcon:
+        "bg-indigo-600 text-white dark:bg-indigo-400 dark:text-slate-950",
+      idleIcon:
+        "bg-indigo-50/90 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400",
+      mobileActive:
+        "text-indigo-700 bg-indigo-50/90 dark:text-indigo-300 dark:bg-indigo-500/15",
+    },
   },
 ];
 
@@ -119,11 +185,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       : "Gagal memuat profil akun dari server.";
 
   return (
-    <div className="flex min-h-dvh bg-background text-foreground">
+    <div className="flex min-h-dvh bg-warung-canvas text-foreground">
       {/* Desktop Sidebar (>= 768px) */}
-      <aside className="hidden w-60 shrink-0 border-r border-border bg-card md:flex md:flex-col">
-        <div className="flex h-16 items-center gap-2.5 border-b border-border px-4">
-          <div className="flex size-9 items-center justify-center rounded-lg bg-teal-50 text-teal-700 ring-1 ring-teal-200/80">
+      <aside className="hidden w-64 shrink-0 border-r border-border bg-sidebar/90 backdrop-blur-md md:flex md:flex-col">
+        <div className="flex h-16 items-center gap-3 border-b border-border px-4">
+          <div className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 via-sky-500 to-indigo-500 text-white shadow-[0_6px_16px_-6px_rgba(14,165,233,0.6)]">
             <Store className="size-5" />
           </div>
           <div className="min-w-0">
@@ -134,7 +200,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        <nav aria-label="Navigasi utama" className="flex-1 space-y-1 p-3">
+        <nav aria-label="Navigasi utama" className="flex-1 space-y-1.5 p-3">
           {desktopItems.map((item) => {
             const active = isRouteActive(pathname, item.href);
             const Icon = item.icon;
@@ -142,27 +208,41 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                className={`group flex min-h-11 items-center gap-3 rounded-xl px-2.5 py-2 text-sm font-medium transition-all ${
                   active
-                    ? "bg-teal-50 font-semibold text-teal-700"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-foreground"
+                    ? `${item.accent.activeRow} font-semibold shadow-2xs`
+                    : "text-muted-foreground hover:bg-secondary/80 hover:text-foreground"
                 }`}
               >
-                <Icon className="size-5 shrink-0" />
+                <span
+                  className={`flex size-8 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                    active ? item.accent.activeIcon : item.accent.idleIcon
+                  }`}
+                >
+                  <Icon className="size-4" />
+                </span>
                 <span>{item.label}</span>
               </Link>
             );
           })}
           {isLoading ? (
-            <div className="space-y-1 pt-1">
-              <Skeleton className="h-10 w-full rounded-lg" />
-              <Skeleton className="h-10 w-full rounded-lg" />
+            <div className="space-y-1.5 pt-1">
+              <Skeleton className="h-11 w-full rounded-xl" />
+              <Skeleton className="h-11 w-full rounded-xl" />
             </div>
           ) : null}
         </nav>
 
-        <div className="border-t border-border p-3">
-          <div className="mb-2.5 flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2">
+        {/* Theme Switch + Profile Footer */}
+        <div className="space-y-2.5 border-t border-border p-3">
+          <div className="flex items-center justify-between rounded-xl border border-border/80 bg-secondary/50 px-3 py-1">
+            <span className="text-xs font-medium text-muted-foreground">
+              Tema Layar
+            </span>
+            <ThemeSwitch size="sm" />
+          </div>
+
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-border/70 bg-card/80 px-3 py-2.5">
             {isLoading ? (
               <div className="w-full space-y-1.5 py-0.5">
                 <Skeleton className="h-4 w-28" />
@@ -175,10 +255,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </p>
                 {roleLabel ? (
                   <span
-                    className={`mt-0.5 inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                    className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                       user?.role === "owner"
-                        ? "bg-teal-100 text-teal-800"
-                        : "bg-slate-200 text-slate-700"
+                        ? "bg-teal-100 text-teal-800 dark:bg-teal-500/20 dark:text-teal-300"
+                        : "bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-300"
                     }`}
                   >
                     {roleLabel}
@@ -187,11 +267,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
             )}
           </div>
+
           <Button
             type="button"
             variant="ghost"
             onClick={() => signOut()}
-            className="h-11 w-full justify-start gap-2.5 rounded-lg text-slate-600 hover:bg-red-50 hover:text-red-700"
+            className="h-11 w-full justify-start gap-2.5 rounded-xl text-muted-foreground hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-500/15 dark:hover:text-rose-300"
           >
             <LogOut className="size-4" />
             Keluar
@@ -202,34 +283,38 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Mobile Top Bar (< 768px) */}
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-card px-4 md:hidden">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-card/85 px-3.5 backdrop-blur-md md:hidden">
           <div className="flex items-center gap-2">
-            <div className="flex size-8 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
+            <div className="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-teal-500 via-sky-500 to-indigo-500 text-white">
               <Store className="size-4" />
             </div>
-            <span className="text-sm font-bold text-foreground">
-              Kedai Delusious
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            {isLoading ? (
-              <Skeleton className="h-5 w-14 rounded-full" />
-            ) : roleLabel ? (
-              <span
-                className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                  user?.role === "owner"
-                    ? "bg-teal-100 text-teal-800"
-                    : "bg-slate-100 text-slate-700"
-                }`}
-              >
-                {roleLabel}
+            <div className="flex items-center gap-1.5">
+              <span className="text-sm font-bold text-foreground">
+                Delusious
               </span>
-            ) : null}
+              {isLoading ? (
+                <Skeleton className="h-5 w-12 rounded-full" />
+              ) : roleLabel ? (
+                <span
+                  className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                    user?.role === "owner"
+                      ? "bg-teal-100 text-teal-800 dark:bg-teal-500/20 dark:text-teal-300"
+                      : "bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-300"
+                  }`}
+                >
+                  {roleLabel}
+                </span>
+              ) : null}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1">
+            <ThemeSwitch size="sm" />
             <button
               type="button"
               onClick={() => signOut()}
               aria-label="Keluar dari akun"
-              className="flex size-11 items-center justify-center rounded-lg text-slate-600 transition hover:bg-red-50 hover:text-red-700"
+              className="flex size-11 items-center justify-center rounded-xl text-muted-foreground transition hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-500/15 dark:hover:text-rose-300"
             >
               <LogOut className="size-4" />
             </button>
@@ -238,8 +323,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         <main className="flex-1 px-4 pt-4 pb-24 md:px-6 md:py-6 md:pb-6">
           {hasAuthError ? (
-            <div className="mx-auto mt-8 max-w-md rounded-2xl border border-border bg-card p-6 text-center shadow-xs">
-              <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+            <div className="mx-auto mt-8 max-w-md rounded-2xl border border-border bg-card p-6 text-center card-elevated">
+              <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-xl bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
                 <AlertTriangle className="size-6" />
               </div>
               <h1 className="text-lg font-bold text-foreground">
@@ -252,7 +337,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Button
                   type="button"
                   onClick={() => refetch()}
-                  className="h-11 rounded-lg bg-primary px-4 text-primary-foreground hover:bg-primary-hover"
+                  className="h-11 rounded-xl bg-primary px-4 text-primary-foreground hover:bg-primary-hover"
                 >
                   <RefreshCw className="size-4" />
                   Coba Lagi
@@ -261,7 +346,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   type="button"
                   variant="outline"
                   onClick={() => signOut()}
-                  className="h-11 rounded-lg px-4"
+                  className="h-11 rounded-xl px-4"
                 >
                   <LogOut className="size-4" />
                   Keluar
@@ -271,8 +356,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           ) : null}
 
           {isForbiddenForUser ? (
-            <div className="mx-auto mt-8 max-w-md rounded-2xl border border-border bg-card p-6 text-center">
-              <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-xl bg-red-50 text-red-600">
+            <div className="mx-auto mt-8 max-w-md rounded-2xl border border-border bg-card p-6 text-center card-elevated">
+              <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-xl bg-rose-100 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300">
                 <ShieldAlert className="size-6" />
               </div>
               <h1 className="text-lg font-bold text-foreground">
@@ -283,7 +368,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </p>
               <Button
                 render={<Link href="/pos" />}
-                className="mt-5 h-11 rounded-lg bg-primary px-5 text-primary-foreground hover:bg-primary-hover"
+                className="mt-5 h-11 rounded-xl bg-primary px-5 text-primary-foreground hover:bg-primary-hover"
               >
                 Kembali ke Kasir
               </Button>
@@ -304,10 +389,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Mobile Bottom Navigation Bar (< 768px) */}
       <nav
         aria-label="Navigasi bawah"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur-xs md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/90 backdrop-blur-md md:hidden"
       >
         <div
-          className="grid h-16 items-center px-1"
+          className="grid h-16 items-center gap-1 px-1.5"
           style={{
             gridTemplateColumns: `repeat(${mobileItems.length}, minmax(0, 1fr))`,
           }}
@@ -319,10 +404,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex min-h-12 flex-col items-center justify-center gap-1 rounded-lg px-1 py-1 text-[11px] font-medium transition-colors ${
+                className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-medium transition-all ${
                   active
-                    ? "font-semibold text-teal-700"
-                    : "text-slate-500 hover:text-foreground"
+                    ? `${item.accent.mobileActive} font-semibold`
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <Icon className={`size-5 ${active ? "stroke-[2.25]" : ""}`} />

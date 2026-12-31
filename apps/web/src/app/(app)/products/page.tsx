@@ -8,14 +8,19 @@ export const metadata: Metadata = {
 export default function ProductsPage() {
   return (
     <section className="mx-auto max-w-5xl space-y-4">
-      <header>
-        <h1 className="text-xl font-bold text-foreground">Katalog Produk</h1>
-        <p className="text-sm text-muted-foreground">
-          Kelola produk Olahan F&B, Es Krim AICE, dan Mainan Dinamis.
-        </p>
+      <header className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 className="text-xl font-bold text-foreground">Katalog Produk</h1>
+          <p className="text-sm text-muted-foreground">
+            Kelola produk Olahan F&B, Es Krim AICE, dan Mainan Dinamis.
+          </p>
+        </div>
+        <span className="inline-flex items-center rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-800 dark:border-violet-500/30 dark:bg-violet-500/15 dark:text-violet-300">
+          Tahap POS-02
+        </span>
       </header>
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card px-6 py-12 text-center">
-        <div className="mb-3 flex size-12 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+      <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card/90 px-6 py-12 text-center card-elevated">
+        <div className="mb-3 flex size-13 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 text-white shadow-md">
           <Package className="size-6" />
         </div>
         <h2 className="text-base font-semibold text-foreground">

@@ -56,8 +56,10 @@
 }
 
 :root {
-  /* Palet Light Mode Warung Terang — DESIGN.md */
-  --background: #f8fafc;
+  color-scheme: light;
+
+  /* Mode Terang — Soft Daylight Multi-Tone */
+  --background: #f3f6fa;
   --foreground: #0f172a;
   --card: #ffffff;
   --card-foreground: #0f172a;
@@ -68,30 +70,30 @@
   --primary-hover: #0f766e;
   --primary-foreground: #ffffff;
 
-  --secondary: #f1f5f9;
+  --secondary: #eef2f7;
   --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
+  --muted: #eef2f7;
   --muted-foreground: #64748b;
   --accent: #f0fdfa;
   --accent-foreground: #0f766e;
 
-  --destructive: #dc2626;
+  --destructive: #e11d48;
   --profit: #16a34a;
   --warning: #d97706;
-  --danger: #dc2626;
-  --info: #2563eb;
+  --danger: #e11d48;
+  --info: #0284c7;
 
   --border: #e2e8f0;
   --input: #cbd5e1;
   --ring: #0d9488;
 
   --chart-1: #0d9488;
-  --chart-2: #16a34a;
-  --chart-3: #2563eb;
-  --chart-4: #d97706;
-  --chart-5: #9333ea;
+  --chart-2: #ea580c;
+  --chart-3: #0284c7;
+  --chart-4: #7c3aed;
+  --chart-5: #16a34a;
 
-  --radius: 0.625rem;
+  --radius: 0.75rem;
 
   --sidebar: #ffffff;
   --sidebar-foreground: #0f172a;
@@ -101,6 +103,58 @@
   --sidebar-accent-foreground: #0f766e;
   --sidebar-border: #e2e8f0;
   --sidebar-ring: #0d9488;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -14px rgba(15, 23, 42, 0.09);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Mode Gelap — Rich Slate Night Multi-Tone */
+  --background: #0b1120;
+  --foreground: #f8fafc;
+  --card: #111827;
+  --card-foreground: #f8fafc;
+  --popover: #111827;
+  --popover-foreground: #f8fafc;
+
+  --primary: #14b8a6;
+  --primary-hover: #2dd4bf;
+  --primary-foreground: #042f2e;
+
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #134e4a;
+  --accent-foreground: #5eead4;
+
+  --destructive: #fb7185;
+  --profit: #4ade80;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+  --info: #38bdf8;
+
+  --border: rgba(148, 163, 184, 0.16);
+  --input: rgba(148, 163, 184, 0.24);
+  --ring: #2dd4bf;
+
+  --chart-1: #2dd4bf;
+  --chart-2: #fb923c;
+  --chart-3: #38bdf8;
+  --chart-4: #a78bfa;
+  --chart-5: #4ade80;
+
+  --sidebar: #0f172a;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #14b8a6;
+  --sidebar-primary-foreground: #042f2e;
+  --sidebar-accent: rgba(20, 184, 166, 0.16);
+  --sidebar-accent-foreground: #5eead4;
+  --sidebar-border: rgba(148, 163, 184, 0.14);
+  --sidebar-ring: #2dd4bf;
+
+  --shadow-card: 0 1px 2px rgba(2, 6, 23, 0.45), 0 14px 32px -16px rgba(2, 6, 23, 0.75);
 }
 
 @layer base {
@@ -110,10 +164,38 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 200ms ease, color 200ms ease;
   }
   html {
     @apply font-sans;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}
+
+/* Latar belakang kanvas berdimensi lembut (tidak putih polos) */
+.bg-warung-canvas {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(640px circle at 10% -10%, rgba(13, 148, 136, 0.10), transparent 60%),
+    radial-gradient(560px circle at 92% 0%, rgba(245, 158, 11, 0.09), transparent 58%),
+    radial-gradient(520px circle at 52% 100%, rgba(139, 92, 246, 0.07), transparent 62%);
+}
+
+.dark .bg-warung-canvas {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(680px circle at 12% -10%, rgba(20, 184, 166, 0.14), transparent 58%),
+    radial-gradient(560px circle at 90% 4%, rgba(56, 189, 248, 0.10), transparent 55%),
+    radial-gradient(600px circle at 50% 105%, rgba(139, 92, 246, 0.12), transparent 60%);
+}
+
+.card-elevated {
+  box-shadow: var(--shadow-card);
 }
 
 .tabular-nums {

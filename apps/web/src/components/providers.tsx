@@ -3,6 +3,7 @@
 import * as React from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { CheckCircle2, AlertCircle, Info, X } from "lucide-react";
+import { ThemeProvider } from "@/components/theme/theme-provider";
 
 type ToastVariant = "success" | "error" | "info";
 
@@ -43,10 +44,10 @@ function ToastViewport({
       {toasts.map((toast) => {
         const style =
           toast.variant === "success"
-            ? "border-emerald-200 bg-emerald-50 text-emerald-900"
+            ? "border-emerald-200 bg-emerald-50/95 text-emerald-950 dark:border-emerald-500/30 dark:bg-emerald-950/90 dark:text-emerald-100"
             : toast.variant === "error"
-              ? "border-red-200 bg-red-50 text-red-900"
-              : "border-blue-200 bg-blue-50 text-blue-900";
+              ? "border-rose-200 bg-rose-50/95 text-rose-950 dark:border-rose-500/30 dark:bg-rose-950/90 dark:text-rose-100"
+              : "border-sky-200 bg-sky-50/95 text-sky-950 dark:border-sky-500/30 dark:bg-sky-950/90 dark:text-sky-100";
         const Icon =
           toast.variant === "success"
             ? CheckCircle2
@@ -58,7 +59,7 @@ function ToastViewport({
           <div
             key={toast.id}
             role="status"
-            className={`pointer-events-auto flex w-full max-w-md items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm font-medium shadow-sm ${style}`}
+            className={`pointer-events-auto flex w-full max-w-md items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm font-medium shadow-md backdrop-blur-md ${style}`}
           >
             <Icon className="size-4 shrink-0" />
             <span className="flex-1 leading-snug">{toast.message}</span>
@@ -111,11 +112,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const value = React.useMemo(() => ({ showToast }), [showToast]);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <ToastContext.Provider value={value}>
-        <ToastViewport toasts={toasts} onDismiss={dismiss} />
-        {children}
-      </ToastContext.Provider>
-    </QueryClientProvider>
+    <ThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        <ToastContext.Provider value={value}>
+          <ToastViewport toasts={toasts} onDismiss={dismiss} />
+          {children}
+        </ToastContext.Provider>
+      </QueryClientProvider>
+    </ThemeProvider>
   );
 }

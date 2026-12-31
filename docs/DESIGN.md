@@ -1,12 +1,12 @@
 # DESIGN — Panduan UI/UX & Design System (Mobile-First Warung POS)
 
-| Properti | Nilai | 
-| ----- | ----- | 
-| **Dokumen** | `DESIGN.md` | 
-| **Versi** | `1.0.0` | 
-| **Pendekatan** | Mobile-First PWA (`360px`–`430px` primary, responsive hingga desktop `1280px+`) | 
-| **Komponen Dasar** | Tailwind CSS + shadcn/ui + Lucide Icons + Recharts | 
-| **Prinsip Utama** | Cepat dioperasikan 1 tangan saat warung ramai, kontras tinggi, bahasa Indonesia sehari-hari | 
+| Properti | Nilai |
+| ----- | ----- |
+| **Dokumen** | `DESIGN.md` |
+| **Versi** | `1.0.0` |
+| **Pendekatan** | Mobile-First PWA (`360px`–`430px` primary, responsive hingga desktop `1280px+`) |
+| **Komponen Dasar** | Tailwind CSS + shadcn/ui + Lucide Icons + Recharts |
+| **Prinsip Utama** | Cepat dioperasikan 1 tangan saat warung ramai, kontras tinggi, bahasa Indonesia sehari-hari |
 
 ## 1. Prinsip Desain (Design Principles)
 
@@ -20,29 +20,43 @@
 
 ## 2. Design Tokens
 
-### 2.1 Palet Warna (Light Mode — Default Warung Terang)
+### 2.1 Palet Warna (Mode Terang & Mode Gelap — Multi-Tone Harmonic)
 
-| Token | Hex | Kegunaan | 
-| ----- | ----- | ----- | 
-| `--color-bg` | `#F8FAFC` | Latar belakang utama halaman (Slate 50) | 
-| `--color-surface` | `#FFFFFF` | Kartu produk, panel ringkasan, modal/drawer | 
-| `--color-border` | `#E2E8F0` | Garis tepi kartu dan pemisah tabel (Slate 200) | 
-| `--color-text-primary` | `#0F172A` | Teks utama, nama produk, nominal uang (Slate 900) | 
-| `--color-text-muted` | `#64748B` | Label sekunder, timestamp, keterangan (Slate 500) | 
-| `--color-primary` | `#0D9488` | Aksi utama, tombol Bayar, tab aktif (Teal 600) | 
-| `--color-primary-hover` | `#0F766E` | Hover aksi utama (Teal 700) | 
-| `--color-profit` | `#16A34A` | Laba positif, kas klop, stok aman (Green 600) | 
-| `--color-warning` | `#D97706` | Peringatan stok menipis, selisih kas ringan (Amber 600) | 
-| `--color-danger` | `#DC2626` | Rugi, waste/rusak, void transaksi, hapus item (Red 600) | 
-| `--color-info` | `#2563EB` | Pembayaran QRIS/Transfer, catatan Prive (Blue 600) | 
+Aplikasi mendukung **Mode Terang (*Soft Daylight*)** dan **Mode Gelap (*Rich Slate Night*)** yang dapat diganti kapan saja melalui komponen **Theme Switch** (Day Sky ↔ Night Sky pill) di halaman Login, Sidebar Desktop, dan Top Bar Mobile. Preferensi tersimpan di `localStorage` tanpa kedipan (*no FOUC*).
+
+| Token | Mode Terang | Mode Gelap | Kegunaan |
+| :--- | :--- | :--- | :--- |
+| `--background` | `#F3F6FA` | `#0B1120` | Latar belakang utama kanvas dengan *ambient glow* multi-warna lembut |
+| `--card` | `#FFFFFF` | `#111827` | Kartu produk, panel ringkasan, modal/drawer |
+| `--secondary` | `#F1F5F9` | `#1E293B` | Permukaan nested well, input well, chip netral |
+| `--border` | `#E2E8F0` | `#1E293B` / `rgba(148,163,184,0.16)` | Garis tepi kartu dan pemisah tabel |
+| `--foreground` | `#0F172A` | `#F8FAFC` | Teks utama, nama produk, nominal uang |
+| `--muted-foreground` | `#64748B` | `#94A3B8` | Label sekunder, timestamp, keterangan |
+| `--primary` | `#0D9488` | `#14B8A6` | Aksi utama, tombol Bayar, aksen Kasir |
+| `--primary-hover` | `#0F766E` | `#2DD4BF` | Hover aksi utama |
+| `--profit` | `#16A34A` | `#4ADE80` | Laba positif, kas klop, stok aman |
+| `--warning` | `#D97706` | `#FBBF24` | Peringatan stok menipis, selisih kas ringan |
+| `--danger` | `#E11D48` | `#FB7185` | Rugi, waste/rusak, void transaksi, hapus item |
+| `--info` | `#0284C7` | `#38BDF8` | Pembayaran QRIS/Transfer, catatan Prive |
+
+### 2.1b Aksen Warna Multi-Tone per Modul Navigasi
+
+| Modul / Rute | Aksen | Tujuan Visual |
+| :--- | :--- | :--- |
+| **Kasir (`/pos`)** | Teal (`#0D9488` / `#2DD4BF`) | Fokus transaksi cepat & checkout |
+| **Catat Biaya (`/expenses`)** | Warm Amber (`#EA580C` / `#FB923C`) | Pengeluaran operasional, waste, dan prive |
+| **Belanja Modal (`/purchases`)** | Electric Sky (`#0284C7` / `#38BDF8`) | Kulakan stok & unggah nota |
+| **Produk (`/products`)** | Vivid Violet (`#7C3AED` / `#A78BFA`) | Manajemen katalog 3 mode |
+| **Laporan (`/reports`)** | Emerald (`#059669` / `#34D399`) | Laba rugi & arus kas |
+| **Kasir Harian (`/closing`)** | Indigo (`#4F46E5` / `#818CF8`) | Buka/tutup laci & rekonsiliasi |
 
 ### 2.2 Warna Badge Kategori Produk
 
-| Kategori | Background | Text | Ikon Lucide | 
-| ----- | ----- | ----- | ----- | 
-| **Makanan & Minuman** | `#FEF3C7` (Amber 100) | `#92400E` (Amber 800) | `UtensilsCrossed` | 
-| **Es Krim AICE** | `#DBEAFE` (Blue 100) | `#1E40AF` (Blue 800) | `IceCreamCone` | 
-| **Mainan** | `#F3E8FF` (Purple 100) | `#6B21A8` (Purple 800) | `Gamepad2` | 
+| Kategori | Background | Text | Ikon Lucide |
+| ----- | ----- | ----- | ----- |
+| **Makanan & Minuman** | `#FEF3C7` (Amber 100) | `#92400E` (Amber 800) | `UtensilsCrossed` |
+| **Es Krim AICE** | `#DBEAFE` (Blue 100) | `#1E40AF` (Blue 800) | `IceCreamCone` |
+| **Mainan** | `#F3E8FF` (Purple 100) | `#6B21A8` (Purple 800) | `Gamepad2` |
 
 ### 2.3 Tipografi & Spacing
 
@@ -68,13 +82,13 @@
 
 Maksimal 4–5 item navigasi bawah yang selalu terlihat:
 
-| Tab | Ikon | Route | Akses Role | 
-| ----- | ----- | ----- | ----- | 
-| **Kasir** | `ShoppingBag` | `/pos` | `owner`, `cashier` | 
-| **Catat** | `PlusCircle` | `/expenses` (sub-tab: Belanja Modal, OPEX, Waste/Prive) | `owner`, `cashier` (Belanja Modal khusus `owner`) | 
-| **Produk** | `Package` | `/products` | `owner` | 
-| **Laporan** | `BarChart3` | `/reports` | `owner` | 
-| **Kasir Harian** | `Wallet` | `/closing` | `owner`, `cashier` | 
+| Tab | Ikon | Route | Akses Role |
+| ----- | ----- | ----- | ----- |
+| **Kasir** | `ShoppingBag` | `/pos` | `owner`, `cashier` |
+| **Catat** | `PlusCircle` | `/expenses` (sub-tab: Belanja Modal, OPEX, Waste/Prive) | `owner`, `cashier` (Belanja Modal khusus `owner`) |
+| **Produk** | `Package` | `/products` | `owner` |
+| **Laporan** | `BarChart3` | `/reports` | `owner` |
+| **Kasir Harian** | `Wallet` | `/closing` | `owner`, `cashier` |
 
 ### Desktop (`>= 768px`)
 
